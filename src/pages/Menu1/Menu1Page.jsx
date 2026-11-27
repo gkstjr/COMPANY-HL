@@ -12,11 +12,6 @@ function Menu1Page() {
         </figure>
 
         <div className="greeting-body" data-reveal style={{ '--delay': '0.12s' }}>
-          <div className="greeting-intro">
-            <p>안녕하십니까.</p>
-            <p>당사 홈페이지를 찾아주신 여러분 반갑습니다.</p>
-          </div>
-
           <div className="prose">
             <p>
               (주)한일지오이엔지는 2002년 패기와 경륜을 가진 지반 분야 전문가들이 모여
