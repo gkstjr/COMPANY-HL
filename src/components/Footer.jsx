@@ -14,8 +14,7 @@ function Footer() {
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
 
-  const openEmailModal = (e) => {
-    e.preventDefault();
+  const openEmailModal = () => {
     setIsEmailModalOpen(true);
   };
 
@@ -23,8 +22,7 @@ function Footer() {
     setIsEmailModalOpen(false);
   };
 
-  const openPrivacyModal = (e) => {
-    e.preventDefault();
+  const openPrivacyModal = () => {
     setIsPrivacyModalOpen(true);
   };
 
@@ -33,75 +31,44 @@ function Footer() {
   };
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        {/* 왼쪽: 로고 및 회사명 */}
-        <div className="footer-left">
-          <div className="footer-logo">
-            <div className="logo-icon">
-              <img src="/logoImage.webp" alt="한일지오이엔지 로고" />
-            </div>
-            <div className="logo-text-container">
-              <span className="logo-text-footer">(주)한일지오이엔지</span>
-              <span className="footer-slogan">지하 구조물 철거 및 설계 전문기업</span>
-            </div>
+    <footer className="footer on-dark">
+      <div className="strata-line" aria-hidden="true"><span /><span /><span /><span /></div>
+      <div className="wrap footer-inner">
+        <div className="footer-brand">
+          <img src="/logoImage.webp" alt="" className="footer-mark" width="1239" height="720" />
+          <div>
+            <p className="footer-name">(주)한일지오이엔지</p>
+            <p className="footer-slogan">지반·구조 설계 · 지하구조물 철거 · 감리·안전진단</p>
           </div>
         </div>
 
-        {/* 오른쪽: 정보 */}
-        <div className="footer-right">
-          {/* 첫 번째 줄: 주소 및 사업자번호 */}
-          <div className="footer-info">
-            <p>
-              서울특별시 성동구 성수이로 51, 4층 404호 (04781)
-            </p>
+        <dl className="footer-info">
+          <div>
+            <dt>주소</dt>
+            <dd>서울특별시 성동구 성수이로 51, 4층 404호 (04781)</dd>
           </div>
-
-          {/* 두 번째 줄: 연락처 */}
-          <div className="footer-info">
-            <p>
-              Tel : 02-2057-6264
-              <span className="separator">|</span>
-              Fax : 02-568-3923
-              <span className="separator">|</span>
-              E-mail : <a href="mailto:info@hanilgeo.com">hanilgeo@hanilgeo.com</a>
-            </p>
+          <div>
+            <dt>Tel</dt>
+            <dd><a href="tel:02-2057-6264">02-2057-6264</a></dd>
           </div>
-
-          {/* 개인정보처리방침 및 이메일무단수집거부 + 저작권 */}
-          <div className="footer-bottom">
-            <div className="footer-links">
-              <a href="#" className="footer-link" onClick={openPrivacyModal}>
-                <span className="footer-link-icon">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="12" height="12" stroke="currentColor" strokeWidth="1.5" fill="none" rx="1"/>
-                    <line x1="5" y1="6" x2="11" y2="6" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" strokeWidth="1.5"/>
-                    <path d="M11 12 L13 14 L15 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
-                </span>
-                <span>개인정보처리방침</span>
-              </a>
-              <a href="#" className="footer-link" onClick={openEmailModal}>
-                <span className="footer-link-icon">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="12" height="12" stroke="currentColor" strokeWidth="1.5" fill="none" rx="1"/>
-                    <line x1="5" y1="6" x2="11" y2="6" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" strokeWidth="1.5"/>
-                    <path d="M11 12 L13 14 L15 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
-                </span>
-                <span>이메일무단수집거부</span>
-              </a>
-            </div>
-
-            {/* 저작권 */}
-            <div className="footer-copyright">
-              <p>Copyright © (주)한일지오이엔지. All Rights Reserved.</p>
-            </div>
+          <div>
+            <dt>Fax</dt>
+            <dd>02-568-3923</dd>
           </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:hanilgeo@hanilgeo.com">hanilgeo@hanilgeo.com</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className="wrap">
+        <div className="footer-bottom">
+        <div className="footer-links">
+          <button type="button" className="footer-link is-strong" onClick={openPrivacyModal}>개인정보처리방침</button>
+          <button type="button" className="footer-link" onClick={openEmailModal}>이메일무단수집거부</button>
+        </div>
+        <p className="footer-copyright">© (주)한일지오이엔지. All Rights Reserved.</p>
         </div>
       </div>
 

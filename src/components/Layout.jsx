@@ -1,38 +1,39 @@
-/* 
-  ============================================
-  Layout 컴포넌트
-  ============================================
-  - Header + 페이지 콘텐츠 + Footer를 감싸는 래퍼
-  - 모든 페이지에서 공통으로 사용
-  - children: React의 특수한 prop으로, 이 컴포넌트 사이에 들어가는 내용
-  
-  사용 예시:
-  <Layout>
-    <MainPage />
-  </Layout>
-  => children에 MainPage가 들어감
+/*
+  Layout: Header + 페이지 + Footer
+  - [data-reveal] 요소가 화면에 들어오면 .is-visible 부여 (스크롤 등장 애니메이션)
 */
 
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Header from './Header';
 import Footer from './Footer';
 import './Layout.css';
 
 function Layout({ children }) {
-  const location = useLocation();
-  const isMainPage = location.pathname === '/';
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const els = document.querySelectorAll('[data-reveal]:not(.is-visible)');
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   return (
     <div className="layout">
       <Header />
-      <main className="main-content">
-        {children}
-      </main>
-      {/* 메인페이지가 아닐 때만 Footer 표시 */}
-      {!isMainPage && <Footer />}
+      <main className="main-content">{children}</main>
+      <Footer />
     </div>
   );
 }
 
 export default Layout;
-

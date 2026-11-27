@@ -1,49 +1,77 @@
-/* 
+/*
   ============================================
-  전역 CSS 변수 (색상, 폰트, 브레이크포인트)
+  디자인 토큰
   ============================================
-  - 모든 페이지에서 공통으로 사용하는 스타일 변수
-  - 디자인 이미지에서 추출한 색상 적용
-  - :root는 HTML 최상위 요소를 의미 (전역에서 사용 가능)
+  - 컨셉: "지층(Strata)" — 로고의 네 가지 흙색을 포인트로,
+    짙은 잉크색 바탕 + 따뜻한 오프화이트로 신뢰감 있는 엔지니어링 톤
 */
 
 :root {
-  /* 메인 색상 */
-  --primary-color: #6B46C1;        /* 보라색 (버튼, 강조) */
-  --primary-dark: #5A38A3;         /* 보라색 어두운 버전 (호버용) */
-  --secondary-color: #3B82F6;      /* 파란색 (보조 색상) */
-  
-  /* 배경 색상 */
-  --dark-bg: #3A4F5F;              /* 다크 네이비 (푸터, 고객후기 섹션) */
-  --light-bg: #F8F9FA;             /* 밝은 회색 (섹션 배경) */
+  /* 로고 지층 색상 */
+  --strata-brown: #84583F;
+  --strata-ochre: #D4B65A;
+  --strata-orange: #E67E2B;
+  --strata-sage: #7AA898;
+
+  /* 베이스 */
+  --ink: #0F1720;
+  --ink-2: #17212B;
+  --ink-3: #243240;
+  --paper: #F6F4EF;
+  --paper-2: #ECE8DF;
+  --line: #E1DCD2;
+  --line-dark: rgba(255, 255, 255, 0.12);
+
+  /* 텍스트 */
+  --text: #17202A;
+  --muted: #5B6570;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: rgba(255, 255, 255, 0.68);
+
+  /* 강조: 어두운 배경 위 = orange, 밝은 배경 위 텍스트 = accent-text(대비 확보) */
+  --accent: var(--strata-orange);
+  --accent-text: #B0561A;
+
+  /* 기존 서브페이지 호환용 (서브페이지 리뉴얼 전까지 유지) */
+  --primary-color: #B0561A;
+  --primary-dark: #8E4413;
+  --secondary-color: var(--strata-sage);
+  --dark-bg: var(--ink-2);
+  --light-bg: var(--paper);
   --white: #FFFFFF;
-  
-  /* 텍스트 색상 */
-  --text-dark: #2C3E50;            /* 진한 텍스트 */
-  --text-gray: #6C757D;            /* 회색 텍스트 */
-  --text-light: #FFFFFF;           /* 흰색 텍스트 */
-  
-  /* 폰트 크기 */
-  --font-xlarge: 3rem;             /* 48px - 메인 타이틀 */
-  --font-large: 2rem;              /* 32px - 섹션 제목 */
-  --font-medium: 1.25rem;          /* 20px - 카드 제목 */
-  --font-base: 1rem;               /* 16px - 기본 텍스트 */
-  --font-small: 0.875rem;          /* 14px - 작은 텍스트 */
-  
+  --text-dark: var(--text);
+  --text-gray: var(--muted);
+  --text-light: #FFFFFF;
+
+  /* 폰트 */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif;
+  --font-xlarge: 3rem;
+  --font-large: 2rem;
+  --font-medium: 1.25rem;
+  --font-base: 1rem;
+  --font-small: 0.875rem;
+
   /* 간격 */
-  --spacing-xs: 0.5rem;            /* 8px */
-  --spacing-sm: 1rem;              /* 16px */
-  --spacing-md: 2rem;              /* 32px */
-  --spacing-lg: 4rem;              /* 64px */
-  --spacing-xl: 6rem;              /* 96px */
-  
-  /* 반응형 브레이크포인트 (미디어쿼리에서 사용) */
-  --breakpoint-mobile: 768px;
-  --breakpoint-tablet: 1024px;
-  
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* 레이아웃 */
+  --container: 1280px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-y: clamp(72px, 10vw, 140px);
+  --header-h: 76px;
+
   /* 기타 */
-  --border-radius: 8px;
-  --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
+  --border-radius: 4px;
+  --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: all 0.3s var(--ease);
 }
 
+@media (max-width: 1024px) {
+  :root { --header-h: 64px; }
+}
