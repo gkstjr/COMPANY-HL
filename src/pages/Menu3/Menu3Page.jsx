@@ -1,284 +1,196 @@
-/* 
-  ============================================
-  Menu3Page (사업실적 페이지)
-  ============================================
-  - menu3: 사업실적 메인 페이지
-  - Hero 배너 + 탭 메뉴 + 게시판 형태
-*/
+/* 사업실적 — 분야/기간 필터 + 검색 + 페이지네이션 (PC 표, 모바일 카드) */
 
-import { useState, useMemo } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { menuData, getMenuHeroImage } from '../../data/menuData';
+import { useState, useMemo, useRef } from 'react';
+import { FiSearch, FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import SubLayout from '../../components/SubLayout';
 import { allProjects } from '../../data/projects';
-import Breadcrumb from '../../components/Breadcrumb';
-import '../MenuCommon.css';  // 공통 스타일
-import './Menu3Page.css';  // 사업실적 전용 스타일
+import './Menu3Page.css';
+
+// ponytail: 용역명 키워드로 분야 추정. 정확한 분류가 필요하면 projects.js에 category 필드 추가
+const CATEGORIES = [
+  { key: 'design', label: '설계', re: /설계|내역서|수량산출|VE/ },
+  { key: 'demolition', label: '철거·해체', re: /철거|해체/ },
+  { key: 'supervision', label: '감리·계측', re: /감리|계측/ },
+  { key: 'survey', label: '조사·측량', re: /지반조사|측량|탐사|조사|시험/ },
+  { key: 'safety', label: '안전진단·검토', re: /안전진단|안전점검|안정성|안전성|안전평가|지하안전|진단|점검|검토/ },
+];
+
+const PERIODS = [
+  { key: 'all', label: '전체 기간', test: () => true },
+  { key: '2021', label: '2021년 ~', test: (y) => y >= 2021 },
+  { key: '2011', label: '2011 ~ 2020년', test: (y) => y >= 2011 && y <= 2020 },
+  { key: '2002', label: '설립 ~ 2010년', test: (y) => y <= 2010 },
+];
+
+const PER_PAGE = 20;
+
+const projects = [...allProjects]
+  .sort((a, b) => b.year - a.year || b.id - a.id)
+  .map((p) => ({ ...p, cats: CATEGORIES.filter((c) => c.re.test(p.title)) }));
+
+const years = projects.map((p) => +p.year);
+const clientCount = new Set(projects.map((p) => p.client.trim()).filter(Boolean)).size;
 
 function Menu3Page() {
-  // 사업실적 메뉴의 submenus 가져오기
-  const portfolioMenu = menuData.find(menu => menu.title === '사업실적');
-  const tabs = portfolioMenu ? portfolioMenu.submenus : [];
-  
-  // 현재 URL 경로 가져오기
-  const location = useLocation();
-  
-  // Hero 이미지 가져오기
-  const heroImage = getMenuHeroImage(location.pathname);
+  const [category, setCategory] = useState('all');
+  const [period, setPeriod] = useState('all');
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const listRef = useRef(null);
 
-  // 상태 관리
-  const [selectedPeriod, setSelectedPeriod] = useState('all'); // 'all', '2021-', '2011-2020', '1994-2010'
-  
-  // 선택된 기간 탭 텍스트
-  const getPeriodText = () => {
-    switch(selectedPeriod) {
-      case 'all':
-        return '전체';
-      case '2021-':
-        return '2021년부터~';
-      case '2011-2020':
-        return '2020년~2011년';
-      case '1994-2010':
-        return '2010년~설립일';
-      default:
-        return '';
-    }
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const periodTest = PERIODS.find((p) => p.key === period).test;
+    return projects.filter((p) =>
+      (category === 'all' || p.cats.some((c) => c.key === category)) &&
+      periodTest(+p.year) &&
+      (!q || p.title.toLowerCase().includes(q) || p.client.toLowerCase().includes(q))
+    );
+  }, [category, period, query]);
+
+  const countByCategory = useMemo(() => {
+    const periodTest = PERIODS.find((p) => p.key === period).test;
+    const inPeriod = projects.filter((p) => periodTest(+p.year));
+    return Object.fromEntries([
+      ['all', inPeriod.length],
+      ...CATEGORIES.map((c) => [c.key, inPeriod.filter((p) => p.cats.includes(c)).length]),
+    ]);
+  }, [period]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+  const current = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  // 필터가 바뀌면 1페이지로
+  const update = (setter) => (value) => {
+    setter(value);
+    setPage(1);
   };
 
-  const [searchInput, setSearchInput] = useState(''); // 입력 중인 검색어
-  const [searchQuery, setSearchQuery] = useState(''); // 실제 검색에 사용되는 검색어
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 20;
-
-  // 필터링된 데이터
-  const filteredProjects = useMemo(() => {
-    let filtered = [...allProjects];
-
-    // 년도 필터
-    if (selectedPeriod === '2021-') {
-      filtered = filtered.filter(p => parseInt(p.year) >= 2021);
-    } else if (selectedPeriod === '2011-2020') {
-      filtered = filtered.filter(p => parseInt(p.year) >= 2011 && parseInt(p.year) <= 2020);
-    } else if (selectedPeriod === '1994-2010') {
-      filtered = filtered.filter(p => parseInt(p.year) >= 1994 && parseInt(p.year) <= 2010);
-    }
-
-    // 검색 필터
-    if (searchQuery.trim()) {
-      filtered = filtered.filter(p => 
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.client.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    // 최신년도부터 정렬 (내림차순)
-    filtered.sort((a, b) => {
-      if (b.year !== a.year) {
-        return parseInt(b.year) - parseInt(a.year);
-      }
-      return b.id - a.id;
-    });
-
-    return filtered;
-  }, [selectedPeriod, searchQuery]);
-
-  // 페이지네이션
-  const totalPages = Math.ceil(filteredProjects.length / itemsPerPage);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const currentProjects = filteredProjects.slice(startIndex, endIndex);
-
-  // 보여줄 페이지 범위 계산 (최대 10개)
-  const getVisiblePages = () => {
-    const maxVisible = 10;
-    if (totalPages <= maxVisible) {
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
-    }
-    
-    // 현재 페이지를 중심으로 앞뒤로 페이지 계산
-    let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));
-    let endPage = Math.min(totalPages, startPage + maxVisible - 1);
-    
-    // 끝에 도달했을 때 시작 페이지 조정
-    if (endPage - startPage < maxVisible - 1) {
-      startPage = Math.max(1, endPage - maxVisible + 1);
-    }
-    
-    return Array.from({ length: endPage - startPage + 1 }, (_, i) => startPage + i);
+  const goPage = (n) => {
+    setPage(n);
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // 페이지 변경 시 스크롤 상단으로
-  const handlePageChange = (page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // 검색어 입력 (실시간 검색 안 함)
-  const handleSearchChange = (e) => {
-    setSearchInput(e.target.value);
-  };
-
-  // 검색 실행 (버튼 클릭 또는 Enter 키)
-  const handleSearch = () => {
-    setSearchQuery(searchInput);
-    setCurrentPage(1);
-  };
-
-  // Enter 키로 검색
-  const handleSearchKeyPress = (e) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
-  };
-
-  // 기간 변경 시 첫 페이지로
-  const handlePeriodChange = (period) => {
-    setSelectedPeriod(period);
-    setCurrentPage(1);
-  };
+  // 현재 페이지 주변 최대 5개 번호
+  const start = Math.max(1, Math.min(page - 2, totalPages - 4));
+  const pageNumbers = Array.from({ length: Math.min(5, totalPages) }, (_, i) => start + i);
 
   return (
-    <div className="menu-page">
-      {/* Hero Section - 큰 배너 이미지 + 탭 메뉴 */}
-      <section 
-        className="menu-hero"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
-        <div className="menu-hero-overlay"></div>
-        <div className="menu-hero-content">
-      <h1>사업실적</h1>
-        </div>
-        
-        {/* 탭 메뉴 (배너 안쪽 하단) */}
-        <nav className="menu-tabs">
-          {tabs.map((tab, index) => (
-            <Link 
-              key={index} 
-              to={tab.link} 
-              className={`tab-item ${location.pathname === tab.link ? 'active' : ''}`}
+    <SubLayout lead="2002년 설립 이후 수행한 지반·구조 설계, 철거, 감리·안전진단 실적입니다.">
+      <dl className="pj-summary" data-reveal>
+        <div><dt>누적 수행 실적</dt><dd>{projects.length.toLocaleString()}<small>건</small></dd></div>
+        <div><dt>함께한 발주처</dt><dd>{clientCount}<small>곳</small></dd></div>
+        <div><dt>수행 기간</dt><dd>{Math.min(...years)}<small> ~ </small>{Math.max(...years)}</dd></div>
+      </dl>
+
+      <div className="pj-filters" ref={listRef}>
+        <div className="pj-chips" role="group" aria-label="분야">
+          {[{ key: 'all', label: '전체' }, ...CATEGORIES].map((c) => (
+            <button
+              key={c.key}
+              type="button"
+              className={`pj-chip ${category === c.key ? 'is-active' : ''}`}
+              aria-pressed={category === c.key}
+              onClick={() => update(setCategory)(c.key)}
             >
-              {tab.title}
-            </Link>
+              {c.label}
+              <span className="pj-chip-count">{countByCategory[c.key]}</span>
+            </button>
           ))}
-          
-          {/* 기간 필터 탭 */}
-          <div className="period-tabs-inline">
-            <button 
-              className={`tab-item period-tab-btn ${selectedPeriod === 'all' ? 'active' : ''}`}
-              onClick={() => handlePeriodChange('all')}
-            >
-              전체
-            </button>
-            <button 
-              className={`tab-item period-tab-btn ${selectedPeriod === '2021-' ? 'active' : ''}`}
-              onClick={() => handlePeriodChange('2021-')}
-            >
-              2021년부터~
-            </button>
-            <button 
-              className={`tab-item period-tab-btn ${selectedPeriod === '2011-2020' ? 'active' : ''}`}
-              onClick={() => handlePeriodChange('2011-2020')}
-            >
-              2020년~2011년
-            </button>
-            <button 
-              className={`tab-item period-tab-btn ${selectedPeriod === '1994-2010' ? 'active' : ''}`}
-              onClick={() => handlePeriodChange('1994-2010')}
-            >
-              2010년~설립일
-            </button>
-          </div>
-        </nav>
-      </section>
-
-      {/* 메인 콘텐츠 */}
-      <section className="menu-content">
-        <div className="container">
-          <Breadcrumb additionalItem={getPeriodText()} />
-          <h2 className="content-title">사업실적</h2>
-
-          {/* 검색 및 정보 */}
-          <div className="board-header">
-            <div className="board-info">
-              총 {filteredProjects.length}건 {currentPage}/{totalPages}page
-            </div>
-            <div className="board-search">
-              <input
-                type="text"
-                placeholder="제목 검색"
-                value={searchInput}
-                onChange={handleSearchChange}
-                onKeyPress={handleSearchKeyPress}
-                className="search-input"
-              />
-              <button className="search-button" onClick={handleSearch}>검색</button>
-            </div>
-          </div>
-
-          {/* 게시판 테이블 */}
-          <div className="board-table-wrapper">
-            <table className="board-table">
-              <thead>
-                <tr>
-                  <th className="col-no">NO</th>
-                  <th className="col-title">용역명</th>
-                  <th className="col-year">수행연도</th>
-                  <th className="col-client">발주처</th>
-                </tr>
-              </thead>
-              <tbody>
-                {currentProjects.length > 0 ? (
-                  currentProjects.map((project, index) => (
-                    <tr key={project.id}>
-                      <td className="col-no">{filteredProjects.length - startIndex - index}</td>
-                      <td className="col-title">{project.title}</td>
-                      <td className="col-year">{project.year}</td>
-                      <td className="col-client">{project.client}</td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="4" className="no-data">검색 결과가 없습니다.</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* 페이지네이션 */}
-          {totalPages > 0 && (
-            <div className="pagination">
-              <button
-                className="pagination-btn"
-                onClick={() => handlePageChange(1)}
-                disabled={currentPage === 1}
-              >
-                «
-              </button>
-              {getVisiblePages().map((page) => (
-                <button
-                  key={page}
-                  className={`pagination-btn ${currentPage === page ? 'active' : ''}`}
-                  onClick={() => handlePageChange(page)}
-                >
-                  {page}
-                </button>
-              ))}
-              <button
-                className="pagination-btn"
-                onClick={() => handlePageChange(totalPages)}
-                disabled={currentPage === totalPages}
-              >
-                »
-              </button>
-            </div>
-          )}
         </div>
-      </section>
-    </div>
+
+        <div className="pj-filter-row">
+          <div className="pj-periods" role="group" aria-label="기간">
+            {PERIODS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                className={`pj-period ${period === p.key ? 'is-active' : ''}`}
+                aria-pressed={period === p.key}
+                onClick={() => update(setPeriod)(p.key)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <label className="pj-search">
+            <FiSearch aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => update(setQuery)(e.target.value)}
+              placeholder="용역명, 발주처 검색"
+              aria-label="용역명 또는 발주처 검색"
+            />
+            {query && (
+              <button type="button" onClick={() => update(setQuery)('')} aria-label="검색어 지우기">
+                <FiX />
+              </button>
+            )}
+          </label>
+        </div>
+      </div>
+
+      <p className="pj-count" aria-live="polite">
+        총 <strong>{filtered.length}</strong>건
+        {filtered.length > 0 && <span> · {page} / {totalPages} 페이지</span>}
+      </p>
+
+      {current.length > 0 ? (
+        <table className="pj-table">
+          <thead>
+            <tr>
+              <th scope="col" className="c-year">연도</th>
+              <th scope="col" className="c-title">용역명</th>
+              <th scope="col" className="c-cat">분야</th>
+              <th scope="col" className="c-client">발주처</th>
+            </tr>
+          </thead>
+          <tbody>
+            {current.map((p) => (
+              <tr key={p.id}>
+                <td className="c-year">{p.year}</td>
+                <td className="c-title">{p.title}</td>
+                <td className="c-cat">
+                  {p.cats.map((c) => <span key={c.key} className={`pj-tag is-${c.key}`}>{c.label}</span>)}
+                </td>
+                <td className="c-client">{p.client || '-'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <div className="pj-empty">
+          <p>조건에 맞는 실적이 없습니다.</p>
+          <button type="button" className="text-link" onClick={() => { setCategory('all'); setPeriod('all'); setQuery(''); setPage(1); }}>
+            필터 초기화
+          </button>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <nav className="pj-pager" aria-label="페이지">
+          <button type="button" onClick={() => goPage(page - 1)} disabled={page === 1} aria-label="이전 페이지">
+            <FiChevronLeft />
+          </button>
+          {pageNumbers.map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={n === page ? 'is-active' : ''}
+              aria-current={n === page ? 'page' : undefined}
+              onClick={() => goPage(n)}
+            >
+              {n}
+            </button>
+          ))}
+          <button type="button" onClick={() => goPage(page + 1)} disabled={page === totalPages} aria-label="다음 페이지">
+            <FiChevronRight />
+          </button>
+        </nav>
+      )}
+    </SubLayout>
   );
 }
 

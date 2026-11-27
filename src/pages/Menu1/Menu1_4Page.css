@@ -1,183 +1,172 @@
-/* 
-  ============================================
-  Menu1_4Page 전용 스타일 (찾아오시는 길)
-  ============================================
-*/
-
-/* 지도 래퍼 */
-.map-wrapper {
-  width: 100%;
-  max-width: 1000px;
-  margin: var(--spacing-md) auto;
-  padding: 0 var(--spacing-md);
-  box-sizing: border-box;
+.map-box {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 
-/* 카카오맵 컨테이너 */
 .kakao-map {
   width: 100%;
-  height: 500px;  /* 데스크톱 높이 */
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+  height: clamp(320px, 42vw, 520px);
 }
 
-/* 위치 및 연락처 섹션 */
-.contact-info {
-  width: 100%;
-  max-width: 1000px;
-  margin: var(--spacing-lg) auto 0;  /* 상단 마진 축소 */
-  padding: 0 var(--spacing-md) var(--spacing-sm) var(--spacing-md);  /* 지도와 동일한 padding */
-  background-color: var(--white);
-  box-sizing: border-box;  /* 지도와 동일한 박스 모델 */
+.map-label {
+  padding: 8px 14px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-top: 3px solid #E67E2B;
 }
 
-/* 정보 섹션 (주소, 전화번호, 찾아오시는 길) */
-.info-section {
-  display: flex;
-  gap: var(--spacing-xl);
-  padding: var(--spacing-md) 0;  /* 패딩 축소 */
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.info-section:first-child {
-  border-top: 3px solid #333;  /* 맨 위에 굵은 테두리 */
-}
-
-.info-section:last-child {
-  border-bottom: none;
-}
-
-/* 섹션 레이블 그룹 (여러 레이블을 담는 컨테이너) */
-.section-label-group {
+.map-fallback {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-  min-width: 120px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.map-fallback svg {
+  font-size: 2rem;
+  color: var(--accent-text);
+}
+
+.map-fallback a {
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.map-route {
+  border-color: var(--line);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+.location-card {
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--paper);
+}
+
+.location-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  letter-spacing: 0.02em;
+}
+
+.location-main {
+  margin-top: 14px;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.location-sub {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.location-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 1.0625rem;
+}
+
+.location-contacts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.location-contacts svg {
+  color: var(--muted);
   flex-shrink: 0;
 }
 
-/* 섹션 레이블 (주소, 전화번호, 찾아오시는 길) */
-.section-label {
-  font-size: var(--font-medium);  /* 글자 크기 증가 */
-  font-weight: 600;
-  color: var(--text-dark);
-  min-width: 120px;
-  flex-shrink: 0;
-  margin: 0;
+.location-contacts a:hover {
+  color: var(--accent-text);
 }
 
-/* 섹션 값 */
-.section-value {
-  flex: 1;
-  font-size: var(--font-medium);  /* 글자 크기 증가 */
-  color: var(--text-dark);
-  line-height: 1.8;
-  margin: 0;
+.transport {
+  margin-top: clamp(64px, 8vw, 104px);
 }
 
-.section-value p {
-  margin: 0;
-  margin-bottom: var(--spacing-xs);
+.transport-item {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
 }
 
-.section-value p:last-child {
-  margin-bottom: 0;
+.transport-item:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-/* 찾아오시는 길 하위 항목 */
-.direction-item {
-  margin-bottom: var(--spacing-sm);  /* 마진 축소 */
+.transport-item dd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.7;
 }
 
-.direction-item:last-child {
-  margin-bottom: 0;
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
 }
 
-.direction-item strong {
-  display: block;
-  font-weight: 600;
-  color: var(--text-dark);
-  margin-bottom: var(--spacing-xs);
-  font-size: var(--font-medium);  /* 글자 크기 증가 */
+.badge.is-subway { background: #2E9E4F; }
+.badge.is-bus { background: #3A6FD8; }
+.badge.is-car { background: var(--ink-3); }
+
+.bus-type {
+  display: inline-block;
+  min-width: 40px;
+  margin-right: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--muted);
 }
 
-.direction-item p {
-  font-size: var(--font-base);  /* 상세 설명은 base 유지 */
-  color: var(--text-gray);
-  line-height: 1.8;
-  margin: 0;
-  margin-bottom: var(--spacing-xs);
-}
-
-/* 반응형: 태블릿 (1024px 이하) */
-@media (max-width: 1024px) {
-  .kakao-map {
-    height: 400px;  /* 태블릿 높이 축소 */
-  }
-
-  .contact-info {
-    padding: 0 var(--spacing-md) var(--spacing-lg) var(--spacing-md);  /* 상단 패딩 제거 */
-  }
-
-  .info-section {
-    flex-direction: column;
-    gap: var(--spacing-sm);
-  }
-
-  .section-label-group {
-    min-width: auto;
-  }
-
-  .section-label {
-    min-width: auto;
-    font-size: var(--font-base);
-  }
-
-  .section-value {
-    font-size: var(--font-small);
-  }
-}
-
-/* 반응형: 모바일 (768px 이하) */
 @media (max-width: 768px) {
-  .map-wrapper {
-    padding: 0;
-    margin: var(--spacing-md) auto;
+  .location-grid {
+    grid-template-columns: 1fr;
   }
 
-  .kakao-map {
-    height: 300px;  /* 모바일 높이 축소 */
-    border-radius: 0;  /* 모바일에서는 모서리 제거 */
+  .transport-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .contact-info {
-    padding: 0 var(--spacing-sm) var(--spacing-lg) var(--spacing-sm);  /* 지도와 동일 */
-    margin-top: var(--spacing-lg);
-  }
-
-  .info-section {
-    flex-direction: column;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-md) 0;
-  }
-
-  .section-label-group {
-    min-width: auto;
-  }
-
-  .section-label {
-    min-width: auto;
-    font-size: var(--font-small);
-    font-weight: 700;
-  }
-
-  .section-value {
-    font-size: var(--font-small);
-  }
-
-  .direction-item p {
-    font-size: var(--font-small);
+  .map-actions .btn {
+    flex: 1 1 140px;
   }
 }
-

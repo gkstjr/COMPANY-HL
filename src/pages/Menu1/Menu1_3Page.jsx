@@ -1,77 +1,43 @@
-/* 
-  ============================================
-  Menu1_3Page (조직도 페이지)
-  ============================================
-  - menu1-3: 회사소개 > 조직도
-  - Hero 배너 + 탭 메뉴 + 조직도 이미지
-*/
+/* 회사소개 > 조직도 (이미지 → HTML: 반응형 + 검색엔진이 읽을 수 있게) */
 
-import { Link, useLocation } from 'react-router-dom';
-import { menuData, getMenuHeroImage } from '../../data/menuData';
-import Breadcrumb from '../../components/Breadcrumb';
-import '../MenuCommon.css';  // 공통 스타일
-import './Menu1_3Page.css';  // 조직도 전용 스타일
+import SubLayout from '../../components/SubLayout';
+import './Menu1_3Page.css';
+
+const DIVISIONS = [
+  { name: '경영지원본부', teams: ['인사총무팀', '재무회계팀'] },
+  { name: '설계본부', teams: ['기초설계팀', '흙막이설계팀', '연약지반설계팀'] },
+  { name: '조사측량본부', teams: ['조사계획팀', '측량 및 탐사팀', '안전진단팀'] },
+  { name: '공사감리본부', teams: ['시공감리팀', '철거관리팀'] },
+];
 
 function Menu1_3Page() {
-  // 회사소개 메뉴의 submenus 가져오기
-  const aboutMenu = menuData.find(menu => menu.title === '회사소개');
-  const tabs = aboutMenu ? aboutMenu.submenus : [];
-  
-  // 현재 URL 경로 가져오기
-  const location = useLocation();
-  
-  // Hero 이미지 가져오기
-  const heroImage = getMenuHeroImage(location.pathname);
-
   return (
-    <div className="menu-page">
-      {/* Hero Section - 큰 배너 이미지 + 탭 메뉴 */}
-      <section 
-        className="menu-hero"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      >
-        <div className="menu-hero-overlay"></div>
-        <div className="menu-hero-content">
-          <h1>회사소개</h1>
-        </div>
-        
-        {/* 탭 메뉴 (배너 안쪽 하단) */}
-        <nav className="menu-tabs">
-          {tabs.map((tab, index) => (
-            <Link 
-              key={index} 
-              to={tab.link} 
-              className={`tab-item ${location.pathname === tab.link ? 'active' : ''}`}
-            >
-              {tab.title}
-            </Link>
-          ))}
-        </nav>
-      </section>
-
-      {/* 메인 콘텐츠 */}
-      <section className="menu-content">
-        <div className="container">
-          <Breadcrumb />
-          <h2 className="content-title">조직도</h2>
-          
-          {/* 조직도 이미지 */}
-          <div className="organization-wrapper">
-            <img 
-              src="/menu1_3Image.webp" 
-              alt="한일지오이엔지 조직도" 
-              className="organization-image"
-            />
+    <SubLayout lead="설계·조사·감리 전 분야의 전문 조직이 하나의 프로젝트를 처음부터 끝까지 함께합니다.">
+      <div className="org" data-reveal>
+        <div className="org-top">
+          <div className="org-row">
+            <span className="org-node is-ceo">대표이사</span>
+            <span className="org-node is-side">기술연구소장</span>
           </div>
+          <div className="org-row">
+            <span className="org-node is-side is-audit">감사</span>
+          </div>
+          <span className="org-node is-vp">부사장</span>
         </div>
-      </section>
-    </div>
+
+        <ul className="org-divisions">
+          {DIVISIONS.map((d) => (
+            <li key={d.name} className="org-division">
+              <span className="org-node is-division">{d.name}</span>
+              <ul className="org-teams">
+                {d.teams.map((t) => <li key={t} className="org-team">{t}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SubLayout>
   );
 }
 
 export default Menu1_3Page;
-
