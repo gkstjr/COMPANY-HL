@@ -54,6 +54,10 @@ button {
 }
 
 /* 공통 레이아웃 유틸 */
+.nowrap {
+  white-space: nowrap;
+}
+
 .wrap {
   width: 100%;
   max-width: var(--container);

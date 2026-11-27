@@ -298,6 +298,10 @@ function MainPage() {
           <div className="cta-card cta-recruit on-dark" data-reveal>
             <p className="eyebrow">Recruit</p>
             <h2 className="cta-title">전문성과 책임감으로<br />함께 성장할 인재를 찾습니다</h2>
+            <p className="cta-desc">
+              최상의 엔지니어링 기술자들이 모인 <span className="nowrap">(주)한일지오이엔지에서</span> 경력을 쌓아가고
+              싶으시다면 지원해주시면 그에 보답하겠습니다.
+            </p>
             <div className="cta-links">
               <Link to="/menu4" className="btn btn-light">인재상 <FiArrowRight /></Link>
               <Link to="/menu4-2" className="btn btn-ghost">채용프로세스</Link>

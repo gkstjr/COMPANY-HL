@@ -736,6 +736,14 @@
   letter-spacing: -0.03em;
 }
 
+.cta-desc {
+  margin: -12px 0 32px;
+  max-width: 440px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--on-dark-muted);
+}
+
 .cta-recruit {
   background:
     linear-gradient(rgba(15, 23, 32, 0.82), rgba(15, 23, 32, 0.9)),
