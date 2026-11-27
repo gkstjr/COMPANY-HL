@@ -16,7 +16,8 @@ import { menuData } from '../data/menuData';
 import { allProjects } from '../data/projects';
 import './MainPage.css';
 
-const SLIDES = ['/mainSlide1.webp', '/mainSlide3.webp', '/mainSlide5.webp', '/mainSlide4.webp'];
+// 모바일(≤768px)은 -m 이미지(약 1/3 용량) 사용 — MainPage.css .hero-slide 참고
+const SLIDES = [1, 3, 5, 4].map((n) => ({ pc: `/mainSlide${n}.webp`, mo: `/mainSlide${n}-m.webp` }));
 const SLIDE_MS = 6000;
 
 const FOUNDED = 2002;
@@ -100,9 +101,9 @@ function MainPage() {
         <div className="hero-media" aria-hidden="true">
           {SLIDES.map((src, i) => (
             <div
-              key={src}
+              key={src.pc}
               className={`hero-slide ${i === slide ? 'is-active' : ''}`}
-              style={{ backgroundImage: `url(${src})` }}
+              style={{ '--img': `url(${src.pc})`, '--img-m': `url(${src.mo})` }}
             />
           ))}
         </div>
@@ -131,7 +132,7 @@ function MainPage() {
             <div className="hero-bars">
               {SLIDES.map((src, i) => (
                 <button
-                  key={src}
+                  key={src.pc}
                   type="button"
                   className={`hero-bar ${i === slide ? 'is-active' : ''}`}
                   onClick={() => setSlide(i)}

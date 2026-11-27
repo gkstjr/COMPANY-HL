@@ -8,6 +8,7 @@ import './Menu1_4Page.css';
 const LAT = 37.540276;
 const LNG = 127.0551;
 const NAME = '한일지오이엔지';
+const KAKAO_KEY = 'e7817a4907ae5206e06472391d42340a'; // JavaScript 키 (카카오 콘솔에서 도메인 제한)
 const KAKAO_MAP_URL = `https://map.kakao.com/link/map/${NAME},${LAT},${LNG}`;
 const KAKAO_ROUTE_URL = `https://map.kakao.com/link/to/${NAME},${LAT},${LNG}`;
 
@@ -31,22 +32,33 @@ function Menu1_4Page() {
       }).setMap(map);
     };
 
+    // SDK는 이 페이지에서만 필요하므로 여기서 지연 로드 (autoload=false → kakao.maps.load)
+    let cancelled = false;
+    const run = () => window.kakao.maps.load(() => !cancelled && init());
+    const fail = () => !cancelled && setMapFailed(true);
+
     if (window.kakao?.maps) {
-      init();
-      return;
-    }
-    // SDK 로딩 대기, 5초 안에 안 되면(도메인 미등록 등) 대체 화면
-    const started = Date.now();
-    const timer = setInterval(() => {
-      if (window.kakao?.maps) {
-        clearInterval(timer);
-        init();
-      } else if (Date.now() - started > 5000) {
-        clearInterval(timer);
-        setMapFailed(true);
+      run();
+    } else {
+      let script = document.getElementById('kakao-sdk');
+      if (!script) {
+        script = document.createElement('script');
+        script.id = 'kakao-sdk';
+        script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_KEY}&autoload=false`;
+        script.async = true;
+        document.head.appendChild(script);
       }
-    }, 100);
-    return () => clearInterval(timer);
+      script.addEventListener('load', run);
+      script.addEventListener('error', fail);
+    }
+    // 도메인 미등록 등으로 5초 안에 지도가 안 그려지면 대체 화면
+    const timeout = setTimeout(() => {
+      if (!mapRef.current?.children.length) fail();
+    }, 5000);
+    return () => {
+      cancelled = true;
+      clearTimeout(timeout);
+    };
   }, []);
 
   return (

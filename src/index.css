@@ -168,15 +168,15 @@ button {
   transform: translateX(4px);
 }
 
-/* 스크롤 등장 애니메이션 */
-[data-reveal] {
+/* 스크롤 등장 애니메이션 (JS 없으면 그냥 보이도록 .js 하위에서만 숨김) */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
   transition-delay: var(--delay, 0s);
 }
 
-[data-reveal].is-visible {
+.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
@@ -187,7 +187,7 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  [data-reveal] {
+  .js [data-reveal] {
     opacity: 1;
     transform: none;
   }
