@@ -26,19 +26,24 @@
     var(--strata-orange) 50% 75%, var(--strata-sage) 75% 100%);
 }
 
-.greeting-quote {
-  margin-bottom: 40px;
-  padding-bottom: 32px;
+.greeting-intro {
+  margin-bottom: 32px;
+  padding-bottom: 28px;
   border-bottom: 1px solid var(--line);
-  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: -0.03em;
 }
 
-.greeting-quote em {
-  font-style: normal;
+.greeting-intro p:last-child {
   color: var(--accent-text);
+}
+
+.greeting-closing {
+  margin-top: 1.1em;
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  font-weight: 600;
 }
 
 .greeting-sign {
@@ -54,10 +59,14 @@
   color: var(--muted);
 }
 
+.greeting-sign span,
+.greeting-sign strong {
+  white-space: pre;
+}
+
 .greeting-sign strong {
   font-size: 1.5rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
 }
 
 @media (max-width: 900px) {

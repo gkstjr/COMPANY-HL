@@ -21,7 +21,7 @@ function Menu5Page() {
   };
 
   return (
-    <SubLayout lead="프로젝트 검토, 기술 상담 등 궁금하신 내용을 남겨 주시면 검토 후 빠르게 연락드리겠습니다.">
+    <SubLayout lead={<>(주)한일지오이엔지를 찾아주셔서 감사합니다.<br />온라인으로 내용을 남겨 주시면 검토 후 빠르게 연락드리겠습니다.</>}>
       <div className="contact">
         <aside className="contact-info on-dark" data-reveal>
           <p className="eyebrow">Contact</p>
@@ -40,30 +40,30 @@ function Menu5Page() {
           <div className="field-row">
             <div className="field">
               <label htmlFor="name">이름</label>
-              <input id="name" name="name" value={form.name} onChange={handleChange} placeholder="홍길동" autoComplete="name" />
+              <input id="name" name="name" value={form.name} onChange={handleChange} placeholder="이름을 입력하세요" autoComplete="name" />
             </div>
             <div className="field">
-              <label htmlFor="company">회사명</label>
-              <input id="company" name="company" value={form.company} onChange={handleChange} placeholder="회사명" autoComplete="organization" />
+              <label htmlFor="company">기업명</label>
+              <input id="company" name="company" value={form.company} onChange={handleChange} placeholder="기업명을 입력하세요" autoComplete="organization" />
             </div>
           </div>
           <div className="field-row">
             <div className="field">
               <label htmlFor="email">이메일</label>
-              <input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="example@company.com" autoComplete="email" />
+              <input id="email" name="email" type="email" value={form.email} onChange={handleChange} placeholder="이메일을 입력하세요" autoComplete="email" />
             </div>
             <div className="field">
               <label htmlFor="phone">연락처</label>
-              <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="010-0000-0000" autoComplete="tel" />
+              <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="연락처를 입력하세요" autoComplete="tel" />
             </div>
           </div>
           <div className="field">
             <label htmlFor="message">문의내용</label>
-            <textarea id="message" name="message" rows="8" value={form.message} onChange={handleChange} placeholder="현장 위치, 공사 개요, 문의 내용을 적어 주세요." />
+            <textarea id="message" name="message" rows="8" value={form.message} onChange={handleChange} placeholder="문의내용을 입력하세요" />
           </div>
           <div className="form-actions">
-            <button type="button" className="btn btn-outline" onClick={() => setForm(EMPTY)}>다시 쓰기</button>
-            <button type="submit" className="btn btn-dark">문의 보내기</button>
+            <button type="button" className="btn btn-outline" onClick={() => setForm(EMPTY)}>취소</button>
+            <button type="submit" className="btn btn-dark">보내기</button>
           </div>
         </form>
       </div>

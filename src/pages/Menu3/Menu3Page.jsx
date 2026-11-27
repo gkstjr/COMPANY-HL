@@ -76,7 +76,7 @@ function Menu3Page() {
   const pageNumbers = Array.from({ length: Math.min(5, totalPages) }, (_, i) => start + i);
 
   return (
-    <SubLayout lead="2002년 설립 이후 수행한 지반·구조 설계, 철거, 감리·안전진단 실적입니다.">
+    <SubLayout>
       <dl className="pj-summary" data-reveal>
         <div><dt>누적 수행 실적</dt><dd>{projects.length.toLocaleString()}<small>건</small></dd></div>
         <div><dt>함께한 발주처</dt><dd>{clientCount}<small>곳</small></dd></div>

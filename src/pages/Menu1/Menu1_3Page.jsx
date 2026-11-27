@@ -12,7 +12,7 @@ const DIVISIONS = [
 
 function Menu1_3Page() {
   return (
-    <SubLayout lead="설계·조사·감리 전 분야의 전문 조직이 하나의 프로젝트를 처음부터 끝까지 함께합니다.">
+    <SubLayout>
       <div className="org" data-reveal>
         <div className="org-top">
           <div className="org-row">

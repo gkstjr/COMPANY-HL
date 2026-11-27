@@ -11,7 +11,7 @@ function Menu2Page({ index = 0 }) {
   const others = businessData.filter((_, i) => i !== index);
 
   return (
-    <SubLayout lead={biz.lead}>
+    <SubLayout>
       <section className="block biz-intro">
         <div className="biz-intro-text prose" data-reveal>
           {biz.paragraphs.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
@@ -48,7 +48,7 @@ function Menu2Page({ index = 0 }) {
           {others.map((o) => (
             <Link key={o.link} to={o.link} className="other-card">
               <span className="other-title">{o.title}</span>
-              <span className="other-lead">{o.lead}</span>
+              <span className="other-lead">사업분야 자세히 보기</span>
               <FiArrowRight className="other-arrow" aria-hidden="true" />
             </Link>
           ))}

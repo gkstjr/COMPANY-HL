@@ -20,7 +20,7 @@ const NOTICES = [
 
 function Menu4_2Page() {
   return (
-    <SubLayout lead="모든 전형은 지원자의 역량과 잠재력을 공정하게 평가하기 위해 다음 단계로 진행됩니다.">
+    <SubLayout lead={<>(주)한일지오이엔지의 채용 절차는 다음과 같습니다.<br />모든 단계는 지원자의 역량과 잠재력을 공정하게 평가합니다.</>}>
       <ol className="steps">
         {STEPS.map((s, i) => (
           <li key={s.title} className="step" data-reveal style={{ '--delay': `${i * 0.1}s` }}>
