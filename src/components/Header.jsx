@@ -15,6 +15,8 @@ function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
+  // 메뉴 클릭 후 마우스가 메뉴 영역을 벗어날 때까지 메가메뉴 닫아두기
+  const [isMegaSuppressed, setIsMegaSuppressed] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -53,27 +55,36 @@ function Header() {
   };
 
   return (
-    <header className={`site-header ${isScrolled ? 'is-solid' : ''} ${isMenuOpen ? 'is-open' : ''}`}>
+    <header className={`site-header ${isScrolled ? 'is-solid' : ''} ${isMenuOpen ? 'is-open' : ''} ${isMegaSuppressed ? 'is-suppressed' : ''}`}>
       <div className="site-header-inner">
         <Link to="/" className="brand" onClick={handleLogoClick} aria-label="한일지오이엔지 홈">
           <img src="/logoImage.webp" alt="" className="brand-mark" width="1239" height="720" />
           <img src="/logoText.webp" alt="한일지오이엔지" className="brand-text" width="1920" height="287" />
         </Link>
 
-        <nav className="gnb" aria-label="주 메뉴">
+        <nav
+          className="gnb"
+          aria-label="주 메뉴"
+          onMouseLeave={() => setIsMegaSuppressed(false)}
+          onClick={(e) => {
+            if (e.target.closest('a')) {
+              setIsMegaSuppressed(true);
+              e.target.closest('a').blur();
+            }
+          }}
+        >
           <ul className="gnb-list">
             {menuData.map((menu) => (
               <li key={menu.title} className={`gnb-item ${isSectionActive(menu) ? 'is-active' : ''}`}>
                 <Link to={menu.link} className="gnb-link">{menu.title}</Link>
-                {menu.submenus.length > 0 && (
-                  <ul className="gnb-sub">
-                    {menu.submenus.map((sub) => (
-                      <li key={sub.link}>
-                        <NavLink to={sub.link} end>{sub.title}</NavLink>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <ul className="gnb-sub">
+                  {/* 하위메뉴가 없으면 메뉴 자신을 한 줄로 표시해 빈 열 방지 */}
+                  {(menu.submenus.length ? menu.submenus : [menu]).map((sub) => (
+                    <li key={sub.link}>
+                      <NavLink to={sub.link} end>{sub.title}</NavLink>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -94,6 +105,14 @@ function Header() {
         >
           <span /><span /><span />
         </button>
+      </div>
+
+      <div className="mega-panel" aria-hidden="true">
+        <div className="mega-intro">
+          <p className="mega-tagline">Deep Insight,<br />Perfect Solution</p>
+          <p className="mega-desc">현장을 가장 잘 아는<br />지반 엔지니어링 파트너</p>
+          <p className="mega-tel">02-2057-6264</p>
+        </div>
       </div>
 
       <div id="mobile-menu" className="mobile-menu" hidden={!isMenuOpen}>
