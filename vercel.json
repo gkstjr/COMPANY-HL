@@ -1,9 +1,50 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
+    {
+      "source": "/menu1",
+      "destination": "/menu1.html"
+    },
+    {
+      "source": "/menu1-3",
+      "destination": "/menu1-3.html"
+    },
+    {
+      "source": "/menu1-4",
+      "destination": "/menu1-4.html"
+    },
+    {
+      "source": "/menu2",
+      "destination": "/menu2.html"
+    },
+    {
+      "source": "/menu2-2",
+      "destination": "/menu2-2.html"
+    },
+    {
+      "source": "/menu2-3",
+      "destination": "/menu2-3.html"
+    },
+    {
+      "source": "/menu3",
+      "destination": "/menu3.html"
+    },
+    {
+      "source": "/menu4",
+      "destination": "/menu4.html"
+    },
+    {
+      "source": "/menu4-2",
+      "destination": "/menu4-2.html"
+    },
+    {
+      "source": "/menu5",
+      "destination": "/menu5.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
 }
-

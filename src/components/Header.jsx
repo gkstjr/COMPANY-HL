@@ -1,257 +1,157 @@
-/* 
-  ============================================
-  Header 컴포넌트
-  ============================================
-  - 모든 페이지 상단에 표시되는 네비게이션 바
-  - 로고 + 메뉴 (회사소개, 사업분야, 사업실적, 채용안내, 고객지원)
-  - 반응형: 모바일에서는 햄버거 메뉴로 변경
+/*
+  Header
+  - 페이지 상단(히어로 위)에서는 투명, 스크롤하면 짙은 배경으로 전환
+  - 데스크톱: 메뉴 hover/focus 시 드롭다운
+  - 1024px 이하: 햄버거 → 전체화면 메뉴(아코디언)
 */
 
-import { useState, useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { menuData } from '../data/menuData';  // 전역 메뉴 데이터 import
+import { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { FiPhone } from 'react-icons/fi';
+import { menuData } from '../data/menuData';
 import './Header.css';
 
 function Header() {
-  // 메뉴 데이터는 src/data/menuData.js에서 관리
-
-  // useState: React의 상태관리 Hook
-  // isMenuOpen이 true면 모바일 메뉴가 열림, false면 닫힘
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // 전체메뉴 오버레이 열림/닫힘
-  const [isAllMenuOpen, setIsAllMenuOpen] = useState(false);
-  // 모바일에서 열린 서브메뉴 인덱스 (아코디언용)
-  const [openMobileSubmenu, setOpenMobileSubmenu] = useState(null);
-  // hover 비활성화 상태
-  const [isHoverDisabled, setIsHoverDisabled] = useState(false);
-  // 헤더 색상 변경 상태 (스크롤 위치에 따라)
-  const [isDarkHeader, setIsDarkHeader] = useState(false);
-  const headerContainerRef = useRef(null);
-  
-  const location = useLocation();
-  const isMainPage = location.pathname === '/';
+  const [openIndex, setOpenIndex] = useState(null);
+  // 메뉴 클릭 후 마우스가 메뉴 영역을 벗어날 때까지 메가메뉴 닫아두기
+  const [isMegaSuppressed, setIsMegaSuppressed] = useState(false);
+  const { pathname } = useLocation();
 
-  // 햄버거 메뉴 토글 함수
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-    setOpenMobileSubmenu(null); // 메뉴 닫을 때 서브메뉴도 초기화
-  };
-
-  // 전체메뉴 열기/닫기
-  const toggleAllMenu = () => {
-    setIsAllMenuOpen(!isAllMenuOpen);
-  };
-
-  // 모바일 서브메뉴 토글 (아코디언)
-  const toggleMobileSubmenu = (index) => {
-    setOpenMobileSubmenu(openMobileSubmenu === index ? null : index);
-  };
-
-  // 페이지 변경 시 hover 비활성화
   useEffect(() => {
-    setIsHoverDisabled(true);
-  }, [location.pathname]);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  // 메인페이지에서 스크롤 위치에 따라 헤더 색상 변경
+  // 페이지 이동 시 모바일 메뉴 닫기
   useEffect(() => {
-    if (!isMainPage) {
-      setIsDarkHeader(false);
-      return;
-    }
+    setIsMenuOpen(false);
+    setOpenIndex(null);
+  }, [pathname]);
 
-    const handleScroll = () => {
-      // main-page 요소의 스크롤 감지
-      const mainPage = document.querySelector('.main-page');
-      if (!mainPage) return;
-
-      const scrollY = mainPage.scrollTop;
-      const heroHeight = window.innerHeight;
-
-      // hero 섹션을 벗어나면 어두운 헤더
-      if (scrollY > heroHeight * 0.5) {
-        setIsDarkHeader(true);
-      } else {
-        setIsDarkHeader(false);
-      }
-    };
-
-    const mainPage = document.querySelector('.main-page');
-    if (mainPage) {
-      mainPage.addEventListener('scroll', handleScroll);
-      return () => mainPage.removeEventListener('scroll', handleScroll);
-    }
-  }, [isMainPage]);
-
-  // 메뉴 클릭 시 hover 비활성화
-  const handleMenuClick = () => {
-    setIsHoverDisabled(true);
-  };
-
-  // 모바일 메뉴가 열린 상태에서 헤더 바깥을 누르면 메뉴 닫기
+  // 모바일 메뉴 열림: 배경 스크롤 잠금 + ESC로 닫기
   useEffect(() => {
     if (!isMenuOpen) return;
-
-    const handleOutsideClick = (event) => {
-      if (!headerContainerRef.current) return;
-      if (!headerContainerRef.current.contains(event.target)) {
-        setIsMenuOpen(false);
-        setOpenMobileSubmenu(null);
-      }
-    };
-
-    document.addEventListener('mousedown', handleOutsideClick);
-    document.addEventListener('touchstart', handleOutsideClick, { passive: true });
-
+    document.body.classList.add('no-scroll');
+    const onKey = (e) => e.key === 'Escape' && setIsMenuOpen(false);
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      document.removeEventListener('touchstart', handleOutsideClick);
+      document.body.classList.remove('no-scroll');
+      window.removeEventListener('keydown', onKey);
     };
   }, [isMenuOpen]);
 
-  // header에서 마우스 이동 시 hover 활성화
-  const handleMouseMove = () => {
-    if (isHoverDisabled) {
-      setIsHoverDisabled(false);
-    }
-  };
+  const isSectionActive = (menu) =>
+    pathname === menu.link || menu.submenus.some((s) => s.link === pathname);
 
-  // 로고 클릭 시 메인페이지면 스크롤 맨 위로
   const handleLogoClick = (e) => {
-    if (isMainPage) {
+    if (pathname === '/') {
       e.preventDefault();
-      const mainPage = document.querySelector('.main-page');
-      if (mainPage) {
-        mainPage.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
-    <header className={`header ${isDarkHeader ? 'dark' : ''}`}>
-      <div 
-        ref={headerContainerRef}
-        className={`header-container ${isHoverDisabled ? 'hover-disabled' : ''}`}
-        onMouseMove={handleMouseMove}
-      >
-        {/* 로고 영역 (왼쪽) */}
-        <Link to="/" className="logo" onClick={handleLogoClick}>
-          <img src="/logoImage.webp" alt="한일지오이엔지" className="logo-img" />
-          <img src="/logoText.webp" alt="한일지오이엔지" className="logo-text-img" />
+    <header className={`site-header ${isScrolled ? 'is-solid' : ''} ${isMenuOpen ? 'is-open' : ''} ${isMegaSuppressed ? 'is-suppressed' : ''}`}>
+      <div className="site-header-inner">
+        <Link to="/" className="brand" onClick={handleLogoClick} aria-label="한일지오이엔지 홈">
+          <img src="/logoImage.webp" alt="" className="brand-mark" width="1239" height="720" />
+          <img src="/logoText.webp" alt="한일지오이엔지" className="brand-text" width="1920" height="287" />
         </Link>
 
-        {/* 네비게이션 메뉴 (가운데) - 데스크톱용 */}
-        <nav className="nav desktop-nav">
-          <ul className="nav-list">
-            {menuData.map((menu, index) => (
-              <li key={index} className="nav-item">
-                <Link to={menu.link} className="nav-link" onClick={handleMenuClick}>
-                  {menu.title}
-                </Link>
-                {/* 각 nav-item 안에 서브메뉴 배치 */}
-                <ul className="nav-submenu">
-                  {menu.submenus && menu.submenus.map((submenu, subIndex) => (
-                    <li key={subIndex}>
-                      <Link to={submenu.link} onClick={handleMenuClick}>
-                        {submenu.title}
-                      </Link>
+        <nav
+          className="gnb"
+          aria-label="주 메뉴"
+          onMouseLeave={() => setIsMegaSuppressed(false)}
+          onClick={(e) => {
+            if (e.target.closest('a')) {
+              setIsMegaSuppressed(true);
+              e.target.closest('a').blur();
+            }
+          }}
+        >
+          <ul className="gnb-list">
+            {menuData.map((menu) => (
+              <li key={menu.title} className={`gnb-item ${isSectionActive(menu) ? 'is-active' : ''}`}>
+                <Link to={menu.link} className="gnb-link">{menu.title}</Link>
+                <ul className="gnb-sub">
+                  {/* 하위메뉴가 없으면 메뉴 자신을 한 줄로 표시해 빈 열 방지 */}
+                  {(menu.submenus.length ? menu.submenus : [menu]).map((sub) => (
+                    <li key={sub.link}>
+                      <NavLink to={sub.link} end>{sub.title}</NavLink>
                     </li>
                   ))}
                 </ul>
               </li>
             ))}
-            
-            {/* 전체 서브메뉴 배경 */}
-            <div className="nav-submenu-bg"></div>
           </ul>
         </nav>
 
-        {/* 모바일 메뉴 (햄버거 메뉴) */}
-        <nav className={`mobile-nav ${isMenuOpen ? 'active' : ''}`}>
-          {menuData.map((menu, index) => (
-            <div key={index} className="mobile-menu-item">
-              {/* 메인 메뉴 */}
-              {menu.submenus && menu.submenus.length > 0 ? (
-                <div
-                  className="mobile-menu-main"
-                  onClick={() => toggleMobileSubmenu(index)}
-                >
-                  <span>{menu.title}</span>
-                  <span className={`mobile-arrow ${openMobileSubmenu === index ? 'open' : ''}`}>
-                    <span className="mobile-arrow-icon" aria-hidden="true" />
-                  </span>
-                </div>
-              ) : (
-                <Link
-                  to={menu.link}
-                  className="mobile-menu-main"
-                  onClick={toggleMenu}
-                >
-                  <span>{menu.title}</span>
-                </Link>
-              )}
-              
-              {/* 서브메뉴 */}
-              <div className={`mobile-submenu ${openMobileSubmenu === index ? 'open' : ''}`}>
-                {(menu.submenus || []).map((submenu, subIndex) => (
-                  <Link 
-                    key={subIndex} 
-                    to={submenu.link}
-                    onClick={toggleMenu}
-                  >
-                    {submenu.title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </nav>
+        <a href="tel:02-2057-6264" className="header-call">
+          <FiPhone aria-hidden="true" />
+          <span>02-2057-6264</span>
+        </a>
 
-        {/* 전체메뉴 버튼 (오른쪽) */}
-        <button className="menu-all-btn" onClick={toggleAllMenu}>
-          <span className="menu-icon">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-          <span className="menu-text"></span>
-        </button>
-
-        {/* 햄버거 메뉴 버튼 (모바일에서만 보임) */}
-        <button className={`hamburger ${isMenuOpen ? 'active' : ''}`} onClick={toggleMenu} aria-label={isMenuOpen ? '모바일 메뉴 닫기' : '모바일 메뉴 열기'}>
-          <span></span>
-          <span></span>
-          <span></span>
+        <button
+          type="button"
+          className="burger"
+          onClick={() => setIsMenuOpen((v) => !v)}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label={isMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
+        >
+          <span /><span /><span />
         </button>
       </div>
 
-      {/* 전체메뉴 오버레이 */}
-      <div className={`all-menu-overlay ${isAllMenuOpen ? 'active' : ''}`}>
-        <button className="all-menu-close" onClick={toggleAllMenu}>
-          <span>✕</span>
-        </button>
-
-        <div className="all-menu-content">
-          {menuData.map((menu, index) => (
-            <div key={index} className="all-menu-column">
-              <Link to={menu.link} onClick={toggleAllMenu} className="all-menu-title">
-                {menu.title}
-              </Link>
-              <ul className="all-menu-list">
-                {menu.submenus.map((submenu, subIndex) => (
-                  <li key={subIndex}>
-                    <Link to={submenu.link} onClick={toggleAllMenu}>
-                      {submenu.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <div className="mega-panel" aria-hidden="true">
+        <div className="mega-intro">
+          <p className="mega-tagline">Deep Insight,<br />Perfect Solution</p>
+          <p className="mega-desc">현장을 가장 잘 아는<br />지반 엔지니어링 파트너</p>
+          <p className="mega-tel">02-2057-6264</p>
         </div>
+      </div>
+
+      <div id="mobile-menu" className="mobile-menu" hidden={!isMenuOpen}>
+        <ul className="mobile-list">
+          {menuData.map((menu, i) => (
+            <li key={menu.title} className="mobile-item">
+              {menu.submenus.length > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    className="mobile-head"
+                    aria-expanded={openIndex === i}
+                    onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  >
+                    {menu.title}
+                    <span className="mobile-plus" aria-hidden="true" />
+                  </button>
+                  <ul className={`mobile-sub ${openIndex === i ? 'is-open' : ''}`}>
+                    {menu.submenus.map((sub) => (
+                      <li key={sub.link}>
+                        <Link to={sub.link}>{sub.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <Link to={menu.link} className="mobile-head">{menu.title}</Link>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="mobile-contact">
+          <a href="tel:02-2057-6264">Tel. 02-2057-6264</a>
+          <a href="mailto:hanilgeo@hanilgeo.com">hanilgeo@hanilgeo.com</a>
+        </div>
+        <div className="strata-line" aria-hidden="true"><span /><span /><span /><span /></div>
       </div>
     </header>
   );
 }
 
 export default Header;
-

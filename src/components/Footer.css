@@ -1,230 +1,126 @@
-/* 
-  ============================================
-  Footer 스타일
-  ============================================
-*/
-
 .footer {
-  background-color: var(--dark-bg);
-  color: var(--text-light);
-  padding: clamp(2rem, 4vw, 3rem) 0;  /* 적절한 높이 */
-  margin-top: 0;  /* PARTNERS 섹션과 바로 붙음 */
+  background: var(--ink);
+  color: var(--on-dark-muted);
+  font-size: 0.875rem;
 }
 
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-md);
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 40px;
+  padding-top: 56px;
+  padding-bottom: 40px;
+}
+
+.footer-brand {
   display: flex;
-  justify-content: space-between;  /* 양쪽 끝에 배치 */
   align-items: flex-start;
-  gap: var(--spacing-xl);
+  gap: 14px;
 }
 
-/* 왼쪽: 로고 및 회사명 */
-.footer-left {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
+.footer-mark {
+  width: 44px;
+  height: auto;
   flex-shrink: 0;
 }
 
-/* CSS 로고 */
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.logo-icon {
-  width: 60px;
-  height: 48px;
-  position: relative;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logo-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-orientation: none;
-}
-
-.logo-text-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.logo-text-footer {
-  font-size: 1.25rem;
+.footer-name {
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--white);
-  letter-spacing: -0.5px;
-  line-height: 1.2;
 }
 
 .footer-slogan {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin: 0;
-  line-height: 1.2;
+  margin-top: 4px;
 }
 
-/* 오른쪽: 정보 */
-.footer-right {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  flex: 1;
-}
-
-/* 각 정보 라인 */
 .footer-info {
-  text-align: left;  /* 왼쪽 정렬 */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
 }
 
-.footer-info p {
-  font-size: var(--font-small);
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.6;
-  margin: 0;
+.footer-info div:first-child {
+  grid-column: 1 / -1;
 }
 
-/* 구분자 */
-.separator {
-  color: rgba(255, 255, 255, 0.5);
-  margin: 0 0.5rem;
+.footer-info dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 2px;
 }
 
-/* 이메일 링크 */
-.footer-info a {
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-  transition: var(--transition);
+.footer-info dd {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .footer-info a:hover {
-  color: var(--white);
+  color: var(--accent);
 }
 
-/* 개인정보처리방침 및 이메일무단수집거부 + 저작권 컨테이너 */
 .footer-bottom {
-  margin-top: var(--spacing-sm);
-  padding-top: var(--spacing-sm);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);  /* 위에 구분선 추가 */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 20px;
+  padding-bottom: 28px;
+  border-top: 1px solid var(--line-dark);
 }
 
-/* 개인정보처리방침 및 이메일무단수집거부 링크 */
 .footer-links {
   display: flex;
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-sm);
+  gap: 20px;
 }
 
 .footer-link {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: rgba(255, 255, 255, 0.75);
-  text-decoration: none;
-  font-size: var(--font-small);
-  transition: var(--transition);
+  font-size: 0.8125rem;
+  color: var(--on-dark-muted);
+  padding: 4px 0;
+}
+
+.footer-link.is-strong {
+  color: var(--white);
+  font-weight: 600;
 }
 
 .footer-link:hover {
-  color: var(--white);
+  color: var(--accent);
 }
 
-.footer-link-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.footer-link-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* 저작권 */
 .footer-copyright {
-  text-align: left;  /* 왼쪽 정렬 */
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.4);
 }
 
-.footer-copyright p {
-  font-size: var(--font-small);
-  color: rgba(255, 255, 255, 0.6);
-  margin: 0;
-}
-
-/* 
-  ============================================
-  반응형: 모바일 (768px 이하)
-  ============================================
-*/
 @media (max-width: 768px) {
-  .footer {
-    padding: var(--spacing-md) 0;  /* 모바일에서 적절한 높이 */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 40px;
   }
 
-  .footer-container {
-    flex-direction: column;  /* 모바일에서는 세로로 쌓기 */
-    gap: var(--spacing-md);
-  }
-
-  .footer-left {
-    gap: var(--spacing-xs);
-  }
-
-  .logo-icon {
-    width: 50px;
-    height: 40px;
-  }
-
-  .logo-text-footer {
-    font-size: 1.1rem;
-  }
-
-  .footer-slogan {
-    font-size: 0.8rem;
-  }
-
-  .footer-info p {
-    font-size: 0.75rem;  /* 모바일에서 조금 더 작게 */
-    line-height: 1.8;
-  }
-
-  .separator {
-    margin: 0 0.3rem;  /* 좁은 화면에서 간격 줄임 */
-  }
-
-  .footer-links {
-    flex-direction: column;  /* 모바일에서는 세로로 배치 */
-    gap: var(--spacing-xs);
-  }
-
-  .footer-link {
-    font-size: 0.75rem;
+  .footer-info {
+    grid-template-columns: 1fr 1fr;
   }
 
   .footer-bottom {
-    margin-top: var(--spacing-xs);
-    padding-top: var(--spacing-xs);
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
-/* 
-  ============================================
-  모달 (팝업)
-  ============================================
-*/
+@media (max-width: 400px) {
+  .footer-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 모달 ===== */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -237,6 +133,7 @@
   align-items: center;
   justify-content: center;
   z-index: 10000;
+  padding: 16px;
   animation: fadeIn 0.3s ease;
 }
 
@@ -274,7 +171,7 @@
 }
 
 .modal-header {
-  background-color: var(--primary-color);
+  background-color: var(--ink);
   color: var(--white);
   padding: var(--spacing-sm) var(--spacing-md);
   display: flex;

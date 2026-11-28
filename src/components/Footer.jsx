@@ -14,8 +14,7 @@ function Footer() {
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
 
-  const openEmailModal = (e) => {
-    e.preventDefault();
+  const openEmailModal = () => {
     setIsEmailModalOpen(true);
   };
 
@@ -23,8 +22,7 @@ function Footer() {
     setIsEmailModalOpen(false);
   };
 
-  const openPrivacyModal = (e) => {
-    e.preventDefault();
+  const openPrivacyModal = () => {
     setIsPrivacyModalOpen(true);
   };
 
@@ -33,75 +31,44 @@ function Footer() {
   };
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        {/* 왼쪽: 로고 및 회사명 */}
-        <div className="footer-left">
-          <div className="footer-logo">
-            <div className="logo-icon">
-              <img src="/logoImage.webp" alt="한일지오이엔지 로고" />
-            </div>
-            <div className="logo-text-container">
-              <span className="logo-text-footer">(주)한일지오이엔지</span>
-              <span className="footer-slogan">지하 구조물 철거 및 설계 전문기업</span>
-            </div>
+    <footer className="footer on-dark">
+      <div className="strata-line" aria-hidden="true"><span /><span /><span /><span /></div>
+      <div className="wrap footer-inner">
+        <div className="footer-brand">
+          <img src="/logoImage.webp" alt="" className="footer-mark" width="1239" height="720" />
+          <div>
+            <p className="footer-name">(주)한일지오이엔지</p>
+            <p className="footer-slogan">지반·구조 설계 · 지하구조물 철거 · 감리·안전진단</p>
           </div>
         </div>
 
-        {/* 오른쪽: 정보 */}
-        <div className="footer-right">
-          {/* 첫 번째 줄: 주소 및 사업자번호 */}
-          <div className="footer-info">
-            <p>
-              서울특별시 성동구 성수이로 51, 4층 404호 (04781)
-            </p>
+        <dl className="footer-info">
+          <div>
+            <dt>주소</dt>
+            <dd>서울특별시 성동구 성수이로 51, 4층 404호 (04781)</dd>
           </div>
-
-          {/* 두 번째 줄: 연락처 */}
-          <div className="footer-info">
-            <p>
-              Tel : 02-2057-6264
-              <span className="separator">|</span>
-              Fax : 02-568-3923
-              <span className="separator">|</span>
-              E-mail : <a href="mailto:info@hanilgeo.com">hanilgeo@hanilgeo.com</a>
-            </p>
+          <div>
+            <dt>Tel</dt>
+            <dd><a href="tel:02-2057-6264">02-2057-6264</a></dd>
           </div>
-
-          {/* 개인정보처리방침 및 이메일무단수집거부 + 저작권 */}
-          <div className="footer-bottom">
-            <div className="footer-links">
-              <a href="#" className="footer-link" onClick={openPrivacyModal}>
-                <span className="footer-link-icon">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="12" height="12" stroke="currentColor" strokeWidth="1.5" fill="none" rx="1"/>
-                    <line x1="5" y1="6" x2="11" y2="6" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" strokeWidth="1.5"/>
-                    <path d="M11 12 L13 14 L15 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
-                </span>
-                <span>개인정보처리방침</span>
-              </a>
-              <a href="#" className="footer-link" onClick={openEmailModal}>
-                <span className="footer-link-icon">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="12" height="12" stroke="currentColor" strokeWidth="1.5" fill="none" rx="1"/>
-                    <line x1="5" y1="6" x2="11" y2="6" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" strokeWidth="1.5"/>
-                    <line x1="5" y1="10" x2="9" y2="10" stroke="currentColor" strokeWidth="1.5"/>
-                    <path d="M11 12 L13 14 L15 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
-                </span>
-                <span>이메일무단수집거부</span>
-              </a>
-            </div>
-
-            {/* 저작권 */}
-            <div className="footer-copyright">
-              <p>Copyright © (주)한일지오이엔지. All Rights Reserved.</p>
-            </div>
+          <div>
+            <dt>Fax</dt>
+            <dd>02-568-3923</dd>
           </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:hanilgeo@hanilgeo.com">hanilgeo@hanilgeo.com</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className="wrap">
+        <div className="footer-bottom">
+        <div className="footer-links">
+          <button type="button" className="footer-link is-strong" onClick={openPrivacyModal}>개인정보처리방침</button>
+          <button type="button" className="footer-link" onClick={openEmailModal}>이메일무단수집거부</button>
+        </div>
+        <p className="footer-copyright">© (주)한일지오이엔지. All Rights Reserved.</p>
         </div>
       </div>
 
@@ -142,7 +109,7 @@ function Footer() {
             </div>
             <div className="modal-body modal-body-privacy">
               <p className="privacy-intro">
-                '(주)한일지오이엔지'는 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "정보통신망 이용촉진 및 정보보호"에 관한 법률을 준수하고 있습니다.
+                '(주)한일지오이엔지'는 (이하 '회사'는) 고객님의 개인정보를 중요시하며, "정보통신망 이용촉진 및 정보보호 등에 관한 법률"을 준수하고 있습니다.
               </p>
               <p className="privacy-intro">
                 회사는 개인정보처리방침을 통하여 고객님께서 제공하시는 개인정보가 어떠한 용도와 방식으로 이용되고 있으며, 개인정보보호를 위해 어떠한 조치가 취해지고 있는지 알려드립니다.
@@ -151,7 +118,7 @@ function Footer() {
                 회사는 개인정보처리방침을 개정하는 경우 웹사이트 공지사항(또는 개별공지)을 통하여 공지할 것입니다.
               </p>
               <p className="privacy-intro">
-                본 방침은 : 2026 년 03 월 01 일 부터 시행됩니다.
+                본 방침은 2026년 3월 1일부터 시행됩니다.
               </p>
 
               <div className="privacy-section">
@@ -209,12 +176,12 @@ function Footer() {
                 <p>회사는 귀하의 정보를 수시로 저장하고 찾아내는 '쿠키(cookie)' 등을 운용합니다. 쿠키란 웹사이트를 운영하는데 이용되는 서버가 귀하의 브라우저에 보내는 아주 작은 텍스트 파일로서 귀하의 컴퓨터 하드디스크에 저장됩니다.</p>
                 <p>회사는 다음과 같은 목적을 위해 쿠키를 사용합니다.</p>
                 <p className="privacy-subtitle">쿠키 등 사용 목적</p>
-                <p>회원과 비회원의 접속 빈도나 방문 시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적, 각종 이벤트 참여 정도 및 방문 회수 파악 등을 통한 타겟 마케팅 및 개인 맞춤 서비스 제공 귀하는 쿠키 설치에 대한 선택권을 가지고 있습니다.</p>
+                <p>회원과 비회원의 접속 빈도나 방문 시간 등을 분석, 이용자의 취향과 관심분야를 파악 및 자취 추적, 각종 이벤트 참여 정도 및 방문 횟수 파악 등을 통한 타겟 마케팅 및 개인 맞춤 서비스 제공 귀하는 쿠키 설치에 대한 선택권을 가지고 있습니다.</p>
                 <p>따라서, 귀하는 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다.</p>
                 <p className="privacy-subtitle">쿠키 설정 거부 방법</p>
                 <p>쿠키 설정을 거부하는 방법으로는 회원님이 사용하시는 웹 브라우저의 옵션을 선택함으로써 모든 쿠키를 허용하거나 쿠키를 저장할 때마다 확인을 거치거나, 모든 쿠키의 저장을 거부할 수 있습니다.</p>
                 <p className="privacy-subtitle">설정방법</p>
-                <p>예(인터넷 익스플로어의 경우) : 웹 브라우저 상단의 도구 &gt; 인터넷 옵션 &gt; 개인정보</p>
+                <p>예(인터넷 익스플로러의 경우) : 웹 브라우저 상단의 도구 &gt; 인터넷 옵션 &gt; 개인정보</p>
                 <p>단, 귀하께서 쿠키 설치를 거부하였을 경우 서비스 제공에 어려움이 있을 수 있습니다.</p>
               </div>
 

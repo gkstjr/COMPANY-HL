@@ -1,48 +1,226 @@
-/* 
-  ============================================
-  Menu1_3Page.css - 조직도 페이지 스타일
-  ============================================
-*/
+/* 조직도
+   - 상단: 대표이사(중앙) — 기술연구소장/감사(오른쪽 가지) — 부사장
+   - 하단: 본부 4개, 각 본부 아래 팀 목록 */
 
-/* 조직도 이미지 래퍼 */
-.organization-wrapper {
+.org {
+  --line-c: #C9C2B5;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.org-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 40px;
+}
+
+/* 중앙 세로 줄 */
+.org-top::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line-c);
+}
+
+.org-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
   width: 100%;
-  max-width: 1200px;
-  margin: var(--spacing-md) auto;
-  padding: 0 var(--spacing-md);
-  box-sizing: border-box;
 }
 
-/* 조직도 이미지 */
-.organization-image {
+.org-node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  padding: 14px 24px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  background: var(--white);
+  border: 1px solid var(--line-c);
+  text-align: center;
+}
+
+.org-node.is-ceo {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+  font-size: 1.1875rem;
+}
+
+.org-node.is-vp {
+  background: var(--strata-sage);
+  border-color: var(--strata-sage);
+  color: var(--ink);
+}
+
+/* 오른쪽 가지 노드 (기술연구소장, 감사) */
+.org-node.is-side {
+  position: absolute;
+  left: calc(50% + 120px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  background: var(--paper);
+}
+
+.org-node.is-side::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 120px;
+  height: 1px;
+  background: var(--line-c);
+}
+
+.org-row:first-child .org-node.is-side {
+  left: calc(50% + 160px);
+}
+
+.org-row:first-child .org-node.is-side::before {
+  width: 76px; /* 대표이사 박스(168px) 오른쪽 끝까지만 */
+}
+
+.org-row:has(.is-audit) {
+  height: 52px;
+}
+
+.org-node.is-audit {
+  min-width: 120px;
+}
+
+/* 본부 */
+.org-divisions {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 32px;
+}
+
+/* 본부를 잇는 가로 줄 */
+.org-divisions::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: var(--line-c);
+}
+
+.org-division {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.org-division::before {
+  content: '';
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  width: 1px;
+  height: 32px;
+  background: var(--line-c);
+}
+
+.org-node.is-division {
   width: 100%;
-  height: 720px;  /* 데스크톱: 높이 증가 */
-  object-fit: contain;  /* 이미지 비율 유지하면서 영역에 맞춤 */
-  background-color: var(--white);
+  min-width: 0;
+  padding: 16px 12px;
+  background: var(--ink-3);
+  border-color: var(--ink-3);
+  color: var(--white);
+  border-top: 3px solid var(--c);
 }
 
-/* 반응형: 태블릿 */
-@media (max-width: 1024px) {
-  .organization-image {
-    height: 570px;
+.org-division:nth-child(1) { --c: var(--strata-brown); }
+.org-division:nth-child(2) { --c: var(--strata-ochre); }
+.org-division:nth-child(3) { --c: var(--strata-orange); }
+.org-division:nth-child(4) { --c: var(--strata-sage); }
+
+.org-teams {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.org-team {
+  padding: 12px;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .org-divisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+
+  .org-divisions::before,
+  .org-division::before {
+    display: none;
+  }
+
+  .org-top {
+    padding-bottom: 32px;
   }
 }
 
-/* 반응형: 모바일 */
-@media (max-width: 768px) {
-  .organization-wrapper {
-    padding: 0 var(--spacing-sm);
+@media (max-width: 560px) {
+  .org-node {
+    min-width: 120px;
+    padding: 12px 16px;
+    font-size: 0.9375rem;
   }
 
-  .organization-image {
-    height: 470px;
+  .org-node.is-ceo { font-size: 1rem; }
+
+  /* 가지 노드는 중앙 노드 아래로 */
+  .org-row:first-child {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .org-node.is-side,
+  .org-row:first-child .org-node.is-side {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+  }
+
+  .org-node.is-side::before {
+    display: none;
+  }
+
+  .org-row:has(.is-audit) {
+    height: auto;
+  }
+
+  .org-divisions {
+    gap: 12px;
+    row-gap: 28px;
+  }
+
+  .org-team {
+    font-size: 0.875rem;
+    padding: 10px 6px;
   }
 }
-
-/* 반응형: 작은 모바일 */
-@media (max-width: 480px) {
-  .organization-image {
-    height: 370px;
-  }
-}
-
