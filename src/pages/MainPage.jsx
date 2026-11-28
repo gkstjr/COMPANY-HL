@@ -20,6 +20,9 @@ import './MainPage.css';
 const SLIDES = [1, 3, 5, 4].map((n) => ({ pc: `/mainSlide${n}.webp`, mo: `/mainSlide${n}-m.webp` }));
 const SLIDE_MS = 6000;
 
+const CLIENT_LOGOS = [1, 2, 3, 4, 5, 6, 7];
+const LOGO_SEQUENCE = [...CLIENT_LOGOS, ...CLIENT_LOGOS, ...CLIENT_LOGOS];
+
 const FOUNDED = 2002;
 const clientCount = new Set(allProjects.map((p) => p.client.trim()).filter(Boolean)).size;
 const recentProjects = [...allProjects].sort((a, b) => b.id - a.id).slice(0, 6);
@@ -277,13 +280,20 @@ function MainPage() {
           <p className="eyebrow">Clients</p>
           <p className="clients-desc">국내 주요 건설사·공공기관·교육기관과 함께하고 있습니다.</p>
         </div>
+        {/* 무한 흐름: 그룹 하나(로고 7개 × 3회)가 초광폭 모니터보다 넓어야 빈 공간이 안 생김.
+            같은 그룹을 2번 이어 붙이고 -50% 이동 후 처음으로 되돌림 */}
         <div className="marquee">
           <div className="marquee-track">
             {[0, 1].map((dup) => (
               <ul key={dup} className="marquee-group" aria-hidden={dup === 1}>
-                {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                  <li key={n} className="client-logo">
-                    <img src={`/partners${n}.webp`} alt={dup ? '' : `협력사 로고 ${n}`} loading="lazy" />
+                {LOGO_SEQUENCE.map((n, i) => (
+                  <li key={i} className={`client-logo ${dup || i >= CLIENT_LOGOS.length ? 'is-repeat' : ''}`}>
+                    <img
+                      src={`/partners${n}.webp`}
+                      alt={dup || i >= CLIENT_LOGOS.length ? '' : `협력사 로고 ${n}`}
+                      width="1920"
+                      height="595"
+                    />
                   </li>
                 ))}
               </ul>
