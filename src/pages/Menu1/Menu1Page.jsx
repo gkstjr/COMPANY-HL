@@ -12,6 +12,11 @@ function Menu1Page() {
         </figure>
 
         <div className="greeting-body" data-reveal style={{ '--delay': '0.12s' }}>
+          <p className="greeting-quote">
+            기술인으로서의 사명감으로,<br />
+            <em>땅속의 문제</em>를 해결합니다.
+          </p>
+
           <div className="prose">
             <p>
               (주)한일지오이엔지는 2002년 패기와 경륜을 가진 지반 분야 전문가들이 모여

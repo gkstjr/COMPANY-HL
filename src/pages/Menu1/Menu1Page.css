@@ -26,6 +26,21 @@
     var(--strata-orange) 50% 75%, var(--strata-sage) 75% 100%);
 }
 
+.greeting-quote {
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.greeting-quote em {
+  font-style: normal;
+  color: var(--accent-text);
+}
+
 .greeting-closing {
   margin-top: 1.1em;
   font-size: clamp(1rem, 1.2vw, 1.0625rem);
