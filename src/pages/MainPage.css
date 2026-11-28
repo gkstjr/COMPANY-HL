@@ -668,10 +668,26 @@
   display: flex;
   width: max-content;
   animation: marquee 120s linear infinite; /* 그룹당 로고 21개 기준 (7개당 40초 속도) */
+  will-change: transform;
 }
 
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+/* 마우스 있는 기기에서만 hover 시 멈춤 (모바일은 터치 후 hover가 남아 멈춘 채로 보이는 문제 방지) */
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* 1024px 이하(모바일·태블릿)는 반복 없이 로고 7개 묶음(약 1,370px)이면 화면보다 넓으므로
+   띠 길이를 1/3로 줄여 구형 기기 부담/깜빡임 방지. 속도는 동일하게 유지 */
+@media (max-width: 1024px) {
+  .client-logo.is-repeat-set {
+    display: none;
+  }
+
+  .marquee-track {
+    animation-duration: 40s;
+  }
 }
 
 .marquee-group {

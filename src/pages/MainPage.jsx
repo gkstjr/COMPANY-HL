@@ -287,7 +287,14 @@ function MainPage() {
             {[0, 1].map((dup) => (
               <ul key={dup} className="marquee-group" aria-hidden={dup === 1}>
                 {LOGO_SEQUENCE.map((n, i) => (
-                  <li key={i} className={`client-logo ${dup || i >= CLIENT_LOGOS.length ? 'is-repeat' : ''}`}>
+                  <li
+                    key={i}
+                    className={[
+                      'client-logo',
+                      (dup || i >= CLIENT_LOGOS.length) && 'is-repeat',
+                      i >= CLIENT_LOGOS.length && 'is-repeat-set', // 넓은 화면용 추가 반복분
+                    ].filter(Boolean).join(' ')}
+                  >
                     <img
                       src={`/partners${n}.webp`}
                       alt={dup || i >= CLIENT_LOGOS.length ? '' : `협력사 로고 ${n}`}
